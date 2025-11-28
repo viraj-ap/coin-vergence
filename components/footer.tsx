@@ -67,7 +67,7 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="mt-12 border-t border-white dark:border-black pt-6 text-sm text-[#d6d6d6] dark:text-black text-center font-semibold text-md">
-        <p>&copy; {new Date().getFullYear()} Viraj. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} All rights reserved.</p>
         <div className="mt-2 flex justify-center gap-4">
           <a
             href="#"
@@ -79,17 +79,11 @@ export default function Footer() {
             href="#"
             className="hover:text-[#e0d6cf] dark:hover:text-[#604c3f]"
           >
-            Terms of Service
+          Terms of Service
           </a>
         </div>
         <div>
-          Made with ❤️ by{" "}
-          <span className="text-cyan-400">
-            {" "}
-            <a href="https://www.github.com/viraj-ap" target="_blank">
-              Viraj :)
-            </a>
-          </span>
+          Made with ❤️ <span className="text-cyan-400"></span>
         </div>
       </div>
     </div>
