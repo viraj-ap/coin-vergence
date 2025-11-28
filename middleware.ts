@@ -1,30 +1,26 @@
-// import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-
-// const isPublicRoute = createRouteMatcher(["/sign-in(.*)", "/sign-up(.*)", "/"]);
-
-// export default clerkMiddleware(async (auth, request) => {
-//   if (!isPublicRoute(request)) {
-//     await auth.protect();
-//   }
-// });
-
-// export const config = {
-//   matcher: ["/((?!.*\\..*|_next).*)", "/", "/(api|trpc)(.*)"],
-// };
-
 // middleware.ts
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
 const isPublicRoute = createRouteMatcher(["/sign-in(.*)", "/sign-up(.*)", "/"]);
 
-// helper to check internal secret header
+// Helper: check either header name and either env var for compatibility
 function hasValidInternalSecret(request: Request) {
   try {
-    const secret = request.headers.get("x-internal-secret") ?? "";
-    // compare to env (boolean safe-check) - exact match required
-    return secret && secret === process.env.N8N_SHARED_SECRET;
-  } catch {
+    const headerA = request.headers.get("x-internal-secret") ?? "";
+    const headerB = request.headers.get("x-api-secret") ?? "";
+
+    const secretA = process.env.N8N_SHARED_SECRET ?? "";
+    const secretB = process.env.N8N_API_SECRET ?? "";
+
+    // Accept if either header equals either secret (exact match)
+    if ((headerA && (headerA === secretA || headerA === secretB)) ||
+        (headerB && (headerB === secretA || headerB === secretB))) {
+      return true;
+    }
+    return false;
+  } catch (err) {
+    // in edge runtime, keep safe
     return false;
   }
 }
@@ -32,28 +28,27 @@ function hasValidInternalSecret(request: Request) {
 export default clerkMiddleware(async (auth, request) => {
   const pathname = new URL(request.url).pathname;
 
-  // allow the explicitly public UI routes without auth
+  // Allow public UI routes
   if (isPublicRoute(request)) {
-    return;
+    return NextResponse.next();
   }
 
-  // If it's an API route, allow access when x-internal-secret matches,
-  // otherwise require user authentication as before.
+  // API routes: allow if internal secret matches; otherwise require auth
   if (pathname.startsWith("/api/")) {
     if (hasValidInternalSecret(request)) {
-      // allow request to proceed without session
-      return;
+      // allowed: n8n or other internal service
+      return NextResponse.next();
     }
-    // otherwise require the user to be authenticated
+    // require clerk session
     await auth.protect();
-    return;
+    return NextResponse.next();
   }
 
   // For all other (non-public, non-api) routes, require auth
   await auth.protect();
+  return NextResponse.next();
 });
 
-// keep your matcher (no change required) — middleware will run for pages + API
 export const config = {
   matcher: ["/((?!.*\\..*|_next).*)", "/", "/(api|trpc)(.*)"],
 };

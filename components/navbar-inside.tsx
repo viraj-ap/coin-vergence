@@ -15,6 +15,7 @@ const navItems = [
   { label: "Dashboard", link: "/dashboard" },
   { label: "Transactions", link: "/transactions" },
   { label: "Manage", link: "/manage" },
+  { label: "Reminder", link: "/reminder" },
 ];
 
 export default function NavbarInside() {
