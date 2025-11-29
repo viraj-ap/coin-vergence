@@ -142,7 +142,7 @@ export default function ReminderForm() {
 
       <div>
         <label htmlFor="reminder-email" className="block text-sm font-medium mb-1">
-          Email (optional)
+          Email
         </label>
         <input
           id="reminder-email"
@@ -154,7 +154,7 @@ export default function ReminderForm() {
         />
       </div>
 
-      <div>
+      {/* <div>
         <label htmlFor="reminder-telegram" className="block text-sm font-medium mb-1">
           Telegram Chat ID (optional)
         </label>
@@ -166,7 +166,7 @@ export default function ReminderForm() {
           placeholder="123456789 or leave blank"
           className="w-full rounded-md border px-3 py-2"
         />
-      </div>
+      </div> */}
 
       <div className="flex items-center gap-3">
         <Button type="submit" disabled={loading}>

@@ -26,7 +26,7 @@ export default async function ReminderPage() {
       <div className="container mx-auto">
         <h1 className="text-3xl font-bold mb-4">Manage Your Reminder</h1>
         <p className="mb-6 text-muted-foreground">
-          You can save one reminder per account. Saving again will update your existing reminder.
+          Tell us your Reminders and never forget them again!
         </p>
         <ReminderForm />
       </div>
